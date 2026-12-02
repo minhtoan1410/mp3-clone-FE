@@ -6,9 +6,15 @@ export interface ApiResponse<T> {
 }
 
 export type Api = {
-  '/v1/api/songs/{id}': {
+  '/v1/api/songs/{id}/thumbnail': {
     GET: {
-      response: { message: string; status: string; data: { sourceUrl: string }; timestamp: string }
+      response: { message: string; status: string; data: { thumbnail: string }; timestamp: string }
+      params: { id: string }
+    }
+  }
+  '/v1/api/songs/{id}/source': {
+    GET: {
+      response: { message: string; status: string; data: { source: string }; timestamp: string }
       params: { id: string }
     }
   }
@@ -17,7 +23,7 @@ export type Api = {
       response: {
         message: string
         status: string
-        data: { id: string; thumbnail: string; title: string; artistsNames: string }[]
+        data: { id: string; title: string; artistsNames: string[] }[]
         timestamp: string
       }
       query: { offset?: number; limit?: number }

@@ -1,11 +1,24 @@
+import ThumbnailSkeleton from '@/components/common/ThumbnailSkeleton'
+import useApiQuery from '@/hooks/useApiQuery'
 import type { SongProps } from '@/types/types'
 
-export default function SongInfo({ thumbnail, title, artistsNames }: Partial<SongProps>) {
+export default function SongInfo({ id, title, artistsNames }: SongProps) {
+  const { data, isFetching } = useApiQuery({
+    endpoint: '/v1/api/songs/{id}/thumbnail',
+    method: 'GET',
+    apiOptions: { params: { id } }
+  })
   return (
     <div className='flex w-[30%] min-w-0 select-none'>
       {/* thumbnail */}
 
-      <img src={thumbnail} alt='no' className='w-16 h-16 object-cover rounded-md shrink-0' />
+      {isFetching ? (
+        <ThumbnailSkeleton />
+      ) : data ? (
+        <img src={data.data.thumbnail} alt='no' className='w-16 h-16 object-cover rounded-md shrink-0' />
+      ) : (
+        <div>Empty</div>
+      )}
 
       {/* detail */}
 

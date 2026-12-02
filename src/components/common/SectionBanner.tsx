@@ -9,7 +9,8 @@ export default function SectionBanner({ className, ...props }: React.ComponentPr
   const { isFetching, data } = useApiQuery({
     endpoint: '/v1/api/section-banners',
     method: 'GET',
-    apiOptions: { query: { offset: 0, limit: 10 } }
+    apiOptions: { query: { offset: 0, limit: 10 } },
+    useQueryOptions: { refetchOnWindowFocus: false }
   })
   return (
     <div className={className} {...props}>
